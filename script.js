@@ -181,10 +181,11 @@ const state = {
 };
 
 // Optional URL customization: ?to=Name&from=YourName&wa=91XXXXXXXXXX
+const DEFAULT_WA_NUMBER = "917005770872";
 const params = new URLSearchParams(window.location.search);
 const toName = (params.get("to") || "").trim();
 const fromName = (params.get("from") || "").trim();
-const waNumber = (params.get("wa") || "").replace(/\D/g, "");
+const waNumber = (params.get("wa") || DEFAULT_WA_NUMBER).replace(/\D/g, "");
 
 // DOM
 const music = document.getElementById("bg-music");
