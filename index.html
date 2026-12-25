@@ -1,137 +1,280 @@
 <!doctype html>
 <html lang="en">
-<!doctype html>
-<html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Valentine 💖</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Little Invite 💌</title>
 
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icon-192.png">
-    <meta name="theme-color" content="#ff6f91">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <meta name="theme-color" content="#ff6f91" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Date Invite 💌" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <!-- Floating pixel hearts layer -->
+  <div id="hearts-fx" aria-hidden="true"></div>
 
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="lavo.mp3" type="audio/mpeg" />
+  </audio>
 
+  <!-- App Shell -->
+  <main class="app-shell">
+    <!-- Top Utility Row (never overlaps pixel windows on mobile) -->
+    <div class="top-utility-bar">
+      <button id="music-toggle" class="music-pill" type="button" aria-pressed="false" title="Toggle background music">
+        <span class="music-icon" aria-hidden="true">♪</span>
+        <span id="music-label">Music: Off</span>
+      </button>
+    </div>
 
-    <!-- Background Music -->
-    <audio id="bg-music" loop>
-        <source src="lavo.mp3" type="audio/mpeg">
-    </audio>
+    <!-- 1. Envelope Screen -->
+    <section id="screen-envelope" class="screen active" aria-label="Envelope Invitation">
+      <button id="open-envelope-btn" class="envelope-trigger" type="button">
+        <img src="envelope.png" alt="Pixel heart envelope" id="envelope-img" />
+        <span class="envelope-title">♡ A Little Invite for You ♡</span>
+        <span class="envelope-hint">Tap the envelope to open</span>
+      </button>
+    </section>
 
-    <!-- 1. Intro Page -->
-    <div id="page-intro" class="page active">
-        <h1>Hey! I made something for you...</h1>
-        <!-- Spinning GIF (User Provided) -->
-        <div class="tenor-gif-embed" data-postid="13576102" data-share-method="host" data-aspect-ratio="1.715"
-            data-width="100%">
-            <a href="https://tenor.com/view/darling-in-the-franxx-ditf-zero-two-02-hiro-gif-13576102">Darling In The
-                Franxx Ditf GIF</a>
-            from <a href="https://tenor.com/search/darling+in+the+franxx-gifs">Darling In The Franxx GIFs</a>
+    <!-- 2. Ask Out Screen (Pixel Window) -->
+    <section id="screen-ask" class="screen" aria-label="Ask Out Question">
+      <div class="pixel-window ask-window">
+        <header class="pixel-titlebar">
+          <span class="pixel-title-text">DATE.EXE</span>
+          <div class="pixel-win-controls" aria-hidden="true">
+            <span>_</span>
+            <span>□</span>
+            <span>×</span>
+          </div>
+        </header>
+        <div class="pixel-heartstrip" aria-hidden="true">
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
         </div>
-        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 
-        <p>Do you wanna see??</p>
-        <div class="buttons">
-            <button class="btn yes-btn" onclick="nextPage('page-good-girl')">Yes</button>
-            <button class="btn no-btn" onclick="nextPage('page-no-error')">No</button>
-        </div>
-    </div>
+        <div class="pixel-body ask-body" id="ask-arena">
+          <p class="eyebrow-tag" id="ask-eyebrow">Quick question for you...</p>
+          <h1 class="ask-heading" id="ask-title">Will you go out with me?</h1>
+          <p class="ask-sub" id="ask-subtitle">Just you, me &amp; somewhere fun around Itanagar ✨</p>
 
-    <!-- 2. Error Page (If No) -->
-    <div id="page-no-error" class="page">
-        <h1>How dare you! 😡</h1>
+          <img src="cat_heart.gif" alt="Cute pixel cat holding a heart" class="cat-hero" id="ask-cat" />
 
-        <!-- Angry GIF (User Provided) -->
-        <div class="tenor-gif-embed" data-postid="10418101048822973299" data-share-method="host" data-aspect-ratio="1"
-            data-width="100%">
-            <a href="https://tenor.com/view/nico-wakatsuki-witch-watch-witch-watch-gif-10418101048822973299">Nico
-                Wakatsuki GIF</a>
-        </div>
-        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-
-        <button class="btn" onclick="nextPage('page-intro')">Try Again</button>
-    </div>
-
-    <!-- 3. Good Girl Page -->
-    <div id="page-good-girl" class="page">
-        <h1>Good girl! 💖</h1>
-        <img src="cat_heart.gif" alt="Cute Cat" class="main-gif">
-        <button class="btn" onclick="nextPage('page-chocolate')">Next</button>
-    </div>
-
-    <!-- 4. Chocolate Page -->
-    <div id="page-chocolate" class="page">
-        <h1>Happy Chocolate Day! 🍫</h1>
-        <!-- Animated SVG -->
-        <img src="chocolate.svg" alt="Chocolates" class="content-img animate-float">
-        <button class="btn" onclick="nextPage('page-gift-menu')">Next</button>
-    </div>
-
-    <!-- 5. Gift Menu Page -->
-    <div id="page-gift-menu" class="page">
-        <h1>Pick a Gift 🎁</h1>
-        <div class="gift-grid">
-            <div class="gift-item" onclick="nextPage('page-gift-letter')">
-                <img src="gift.svg" alt="Gift 1">
-                <p>Open Me</p>
+          <div class="buttons-row" id="buttons-row">
+            <button type="button" class="img-btn yes-btn" id="yes-btn" aria-label="Yes">
+              <img src="yes.png" alt="Yes" />
+            </button>
+            <div class="no-slot" id="no-slot">
+              <button type="button" class="img-btn no-btn" id="no-btn" aria-label="No">
+                <img src="no.png" alt="No" />
+              </button>
             </div>
-            <div class="gift-item" onclick="nextPage('page-gift-miss-u')">
-                <img src="gift.svg" alt="Gift 2">
-                <p>Miss U</p>
+          </div>
+
+          <p class="dodge-note" id="dodge-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Planner Screen (Places in Itanagar, Movies, Date & Time) -->
+    <section id="screen-planner" class="screen" aria-label="Plan Our Date">
+      <div class="pixel-window planner-window">
+        <header class="pixel-titlebar">
+          <span class="pixel-title-text">OUR_PLAN.EXE</span>
+          <div class="pixel-win-controls" aria-hidden="true">
+            <span>_</span>
+            <span>□</span>
+            <span>×</span>
+          </div>
+        </header>
+        <div class="pixel-heartstrip" aria-hidden="true">
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
+        </div>
+
+        <div class="pixel-body planner-body" id="planner-scroll">
+          <div class="yay-banner">
+            <img src="cat_dance.gif" alt="Happy dancing pixel cat" class="cat-mini" />
+            <div class="yay-copy">
+              <h1>Yippeeee! 💖</h1>
+              <p>Now you get to pick where we go &amp; when!</p>
             </div>
-            <div class="gift-item" onclick="nextPage('page-final')">
-                <img src="gift.svg" alt="Gift 3">
-                <p>Final Surprise</p>
+          </div>
+
+          <!-- Step A: Places & Movies -->
+          <div class="planner-block">
+            <div class="block-head">
+              <h2>1. Pick a place or movie in Itanagar</h2>
+              <span class="picked-pill" id="picked-count">Pick 1 or more</span>
             </div>
+
+            <div class="category-tabs" role="tablist" aria-label="Filter places and movies">
+              <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="tab-btn" data-filter="movie" role="tab" aria-selected="false">🎬 Movies</button>
+              <button type="button" class="tab-btn" data-filter="cafe" role="tab" aria-selected="false">☕ Cafés &amp; Food</button>
+              <button type="button" class="tab-btn" data-filter="scenic" role="tab" aria-selected="false">🌿 Scenic Spots</button>
+            </div>
+
+            <div id="places-grid" class="places-grid"></div>
+
+            <!-- Theatre selector shown when a movie is picked -->
+            <div id="theatre-box" class="theatre-box hidden">
+              <span class="field-label">🎬 Preferred cinema hall</span>
+              <div class="chip-row" id="theatre-chips"></div>
+            </div>
+
+            <!-- Custom spot input -->
+            <div class="custom-spot-box">
+              <label for="custom-place" class="field-label">✨ Or suggest another spot / movie</label>
+              <input
+                type="text"
+                id="custom-place"
+                class="pixel-input"
+                maxlength="80"
+                placeholder="e.g. Momos near Ganga Market, another movie..."
+              />
+            </div>
+          </div>
+
+          <!-- Step B: Date & Time -->
+          <div class="planner-block">
+            <div class="block-head">
+              <h2>2. Pick our date &amp; time</h2>
+            </div>
+
+            <div class="datetime-group">
+              <label class="field-label" for="date-input">📅 Which day?</label>
+              <div class="chip-row" id="quick-dates"></div>
+              <input type="date" id="date-input" class="pixel-input date-picker" />
+            </div>
+
+            <div class="datetime-group">
+              <label class="field-label" for="time-input">⏰ What time?</label>
+              <div class="chip-row" id="quick-times"></div>
+              <input type="time" id="time-input" class="pixel-input time-picker" />
+            </div>
+
+            <div class="datetime-group">
+              <label class="field-label" for="note-input">💌 Any craving or little note? (optional)</label>
+              <input
+                type="text"
+                id="note-input"
+                class="pixel-input"
+                maxlength="120"
+                placeholder="e.g. Caramel popcorn, window table, pick me up at 5:30..."
+              />
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+
+          <button type="button" id="confirm-plan-btn" class="primary-pixel-btn">
+            Lock In Our Date 💌
+          </button>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <!-- 6. Gift 1: Letter -->
-    <div id="page-gift-letter" class="page">
-        <h1>My Love Letter 💌</h1>
-        <img src="letter.svg" alt="Love Letter" class="content-img animate-pulse">
-        <div class="letter-content">
-            <p>
-                "Then you smiled, and in that instant, everything changed. I didn't just fall in love with you; I fell
-                in love with the way you make the world shine. I knew then that I would love you for the rest of my
-                life not just for who you are, but for how happy you make me. ❤️"
-            </p>
+    <!-- 4. Confirmed Date Ticket Screen -->
+    <section id="screen-ticket" class="screen" aria-label="Confirmed Date Ticket">
+      <div class="pixel-window ticket-window">
+        <header class="pixel-titlebar">
+          <span class="pixel-title-text">DATE_TICKET.PASS</span>
+          <div class="pixel-win-controls" aria-hidden="true">
+            <span>_</span>
+            <span>□</span>
+            <span>×</span>
+          </div>
+        </header>
+        <div class="pixel-heartstrip" aria-hidden="true">
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
+          <span class="px-dot">▪</span>
+          <span class="px-heart">♥</span>
         </div>
-        <button class="btn back-btn" onclick="nextPage('page-gift-menu')">Back</button>
-    </div>
 
-    <!-- 7. Gift 2: Miss You -->
-    <div id="page-gift-miss-u" class="page">
-        <h1>I Miss You... 🥺</h1>
-        <div class="gallery">
-            <img src="couple1.jpeg" alt="Hug" class="animate-float">
-            <img src="couple2.jpeg" alt="Kiss" class="animate-float" style="animation-delay: 0.5s">
-            <img src="couple3.jpeg" alt="Love" class="animate-float" style="animation-delay: 1s">
+        <div class="pixel-body ticket-body">
+          <img src="cat_dance.gif" alt="Happy dancing pixel cat" class="cat-ticket" />
+          <h1 class="ticket-title">It’s Official! 💖</h1>
+          <p class="ticket-sub">Screenshot or send this ticket so we lock it in!</p>
+
+          <article class="date-ticket" id="date-ticket-card">
+            <div class="ticket-top">
+              <span class="ticket-badge">ADMIT TWO ♥</span>
+              <span class="ticket-city">ITANAGAR</span>
+            </div>
+
+            <div class="ticket-divider" aria-hidden="true"></div>
+
+            <dl class="ticket-rows">
+              <div class="ticket-row">
+                <dt>THE PLAN</dt>
+                <dd id="ticket-plan">—</dd>
+              </div>
+              <div class="ticket-row hidden" id="ticket-theatre-row">
+                <dt>CINEMA</dt>
+                <dd id="ticket-theatre">—</dd>
+              </div>
+              <div class="ticket-row">
+                <dt>DATE</dt>
+                <dd id="ticket-date">—</dd>
+              </div>
+              <div class="ticket-row">
+                <dt>TIME</dt>
+                <dd id="ticket-time">—</dd>
+              </div>
+              <div class="ticket-row hidden" id="ticket-note-row">
+                <dt>NOTE</dt>
+                <dd id="ticket-note">—</dd>
+              </div>
+            </dl>
+
+            <div class="ticket-footer">
+              <span>STATUS: CONFIRMED ✓</span>
+              <span id="ticket-guests">YOU &amp; ME</span>
+            </div>
+          </article>
+
+          <div class="ticket-actions">
+            <a id="whatsapp-btn" class="action-btn whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+              💬 Send on WhatsApp
+            </a>
+            <button type="button" id="copy-btn" class="action-btn copy-btn">
+              📋 Copy Invite
+            </button>
+            <button type="button" id="save-ticket-btn" class="action-btn save-btn">
+              🎟️ Save Ticket PNG
+            </button>
+            <button type="button" id="edit-plan-btn" class="action-btn edit-btn">
+              ✏️ Change Plan
+            </button>
+          </div>
         </div>
-        <button class="btn back-btn" onclick="nextPage('page-gift-menu')">Back</button>
-    </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- 8. Final Page -->
-    <div id="page-final" class="page">
-        <h1>All this for you 🌹</h1>
-        <h2>My Valentine 💖</h2>
-        <img src="cat_dance.gif" alt="Romantic GIF" class="main-gif">
-        <p>You make my heart smile!</p>
-    </div>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

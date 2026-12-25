@@ -1,6 +1,6 @@
 {
-  "name": "Valentine Letter 💖",
-  "short_name": "Valentine",
+  "name": "A Little Invite 💌",
+  "short_name": "Date Invite",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffdee9",
