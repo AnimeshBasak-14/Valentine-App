@@ -1,4 +1,4 @@
-const CACHE_NAME = "ask-out-v2";
+const CACHE_NAME = "ziro-new-year-v4";
 
 const FILES_TO_CACHE = [
   "./",

@@ -378,8 +378,8 @@ a.action-btn {
 
 .ask-heading {
   font-family: "Pixelify Sans", sans-serif;
-  font-size: clamp(1.75rem, 5.5vw, 2.35rem);
-  line-height: 1.12;
+  font-size: clamp(1.42rem, 4.7vw, 2rem);
+  line-height: 1.15;
   margin: 8px 0 6px;
   color: var(--px-ink);
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
@@ -640,6 +640,12 @@ a.action-btn {
   box-shadow: 0 3px 0 var(--px-red-dark);
 }
 
+.place-card.picked-other {
+  border-style: dashed;
+  border-color: #d98290;
+  background: #fff4f7;
+}
+
 .place-top {
   display: flex;
   align-items: flex-start;
@@ -669,6 +675,12 @@ a.action-btn {
   border-color: #2f7d47;
 }
 
+.place-card.picked-other .place-tag {
+  background: #fff0f4;
+  color: var(--px-red-dark);
+  border-color: var(--px-red);
+}
+
 .place-name {
   font-family: "Pixelify Sans", sans-serif;
   font-size: 1.05rem;
@@ -688,15 +700,291 @@ a.action-btn {
   color: var(--px-muted);
 }
 
-/* Theatre & Custom Spot & Date/Time Chips */
-.theatre-box {
-  background: #fff2f6;
-  border: 2px dashed var(--px-red);
+/* Ziro 3-Day Itinerary Tools, Day Tabs & Preview */
+.itinerary-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.active-day-banner {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--px-red-dark);
+  background: #fff0f5;
+  border: 1.5px solid rgba(207, 92, 88, 0.4);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 4px 10px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-pixel-btn {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--px-ink);
+  background: #ffe8ef;
+  border: 2px solid var(--px-red);
+  box-shadow: 0 2px 0 var(--px-red-dark);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.mini-pixel-btn.ghost {
+  background: #ffffff;
+  color: var(--px-muted);
+  border-color: #dfa1ab;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .mini-pixel-btn:hover {
+    transform: translateY(-1px);
+    background: #ffdbe6;
+  }
+  .mini-pixel-btn.ghost:hover {
+    background: #fff6f8;
+  }
+}
+
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.day-tab {
+  text-align: left;
+  padding: 9px 10px;
+  background: #fff6f8;
+  color: var(--px-ink);
+  border: 2.5px solid #e4a1ac;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .day-tab:hover {
+    border-color: var(--px-red);
+    transform: translateY(-1px);
+  }
+}
+
+.day-tab.active {
+  background: var(--px-accent);
+  color: #ffffff;
+  border-color: var(--px-red-dark);
+  box-shadow: 0 3px 0 var(--px-red-dark);
+}
+
+.day-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.day-tab-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.day-tab-count {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffe0ea;
+  color: var(--px-red-dark);
+}
+
+.day-tab.active .day-tab-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.day-tab-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.custom-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.add-custom-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--px-accent);
+  border: 2.5px solid var(--px-red-dark);
+  box-shadow: 0 3px 0 var(--px-red-dark);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.add-custom-btn:active {
+  transform: scale(0.97);
+}
+
+.itinerary-preview {
+  background: #fff5f8;
+  border: 2px dashed var(--px-red);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preview-hint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--px-muted);
+}
+
+.itinerary-days {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.itinerary-day-row {
+  background: #ffffff;
+  border: 2px solid #ecc0c8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.itinerary-day-row.active {
+  border-color: var(--px-accent);
+  background: #fffbfd;
+}
+
+.itinerary-day-head {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: "Pixelify Sans", sans-serif;
+  color: var(--px-ink);
+  text-align: left;
+}
+
+.itinerary-day-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.itinerary-day-action {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--px-red-dark);
+}
+
+.itinerary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.itinerary-empty {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--px-muted);
+}
+
+.itinerary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--px-ink);
+  background: #ffe8ef;
+  border: 1.5px solid #e49aa5;
+  border-radius: 999px;
+}
+
+.itinerary-remove {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--px-red-dark);
+  cursor: pointer;
+}
+
+.locked-dates-banner {
+  background: #fff0f5;
+  border: 2px solid #e7a5b0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--px-ink);
+}
+
+.ziro-tip {
+  margin: 2px 0 0;
+  padding: 9px 11px;
+  background: #fff8ea;
+  border: 2px dashed #e2ad6b;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #6b451c;
 }
 
 .custom-spot-box,
@@ -885,7 +1173,7 @@ a.action-btn {
 
 .ticket-row {
   display: grid;
-  grid-template-columns: 82px 1fr;
+  grid-template-columns: 112px 1fr;
   gap: 10px;
   align-items: baseline;
 }
@@ -1066,6 +1354,10 @@ a.action-btn {
     grid-template-columns: 1fr;
   }
 
+  .day-tabs {
+    grid-template-columns: 1fr;
+  }
+
   .place-card {
     padding: 12px;
   }
@@ -1075,6 +1367,6 @@ a.action-btn {
   }
 
   .ticket-row {
-    grid-template-columns: 72px 1fr;
+    grid-template-columns: 94px 1fr;
   }
 }
