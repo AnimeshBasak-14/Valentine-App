@@ -27,9 +27,7 @@
   <div id="hearts-fx" aria-hidden="true"></div>
 
   <!-- Background Music (Zubeen Garg - Tumi Mur Mathu Mur, 30s main chorus clip) -->
-  <audio id="bg-music" loop preload="auto" autoplay>
-    <source src="tumi-mur-mathu-mur.m4a" type="audio/mp4" />
-  </audio>
+  <audio id="bg-music" src="tumi-mur-mathu-mur.m4a" loop preload="auto" playsinline></audio>
 
   <!-- App Shell -->
   <main class="app-shell">
@@ -37,7 +35,7 @@
     <div class="top-utility-bar">
       <button id="music-toggle" class="music-pill" type="button" aria-pressed="false" title="Toggle background music">
         <span class="music-icon" aria-hidden="true">♪</span>
-        <span id="music-label">Song: Off</span>
+        <span id="music-label">Tap for Song</span>
       </button>
     </div>
 
@@ -46,7 +44,7 @@
       <button id="open-envelope-btn" class="envelope-trigger" type="button">
         <img src="envelope.png" alt="Pixel heart envelope" id="envelope-img" />
         <span class="envelope-title">♡ For Ipshita (My Rosgulla) ♡</span>
-        <span class="envelope-hint">Tap the envelope to open 💌</span>
+        <span class="envelope-hint">Tap to open &amp; play song 💌</span>
       </button>
     </section>
 

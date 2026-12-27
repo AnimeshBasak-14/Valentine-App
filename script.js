@@ -357,27 +357,51 @@ function showScreen(screenId) {
 
 // Music Control
 let pausedByUser = false;
+let audioPlaying = false;
+let playInFlight = false;
 
 function syncMusicUI() {
-  const isPlaying = !music.paused;
+  const isPlaying = audioPlaying || !music.paused;
   musicToggle.classList.toggle("playing", isPlaying);
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
-  musicLabel.textContent = isPlaying ? "Tumi Mur Mathu Mur" : "Song: Off";
+  if (isPlaying) {
+    musicLabel.textContent = "Tumi Mur Mathu Mur";
+  } else {
+    musicLabel.textContent = pausedByUser ? "Song: Off" : "Tap for Song";
+  }
 }
 
-function tryStartMusic(force = false) {
-  if (!music.paused) return;
-  if (pausedByUser && !force) return;
-  music.volume = 0.6;
+function removeAutoStartListeners() {
+  document.removeEventListener("click", handleFirstInteraction, true);
+  document.removeEventListener("touchend", handleFirstInteraction, true);
+  document.removeEventListener("keydown", handleFirstInteraction, true);
+}
+
+function tryStartMusic(overrideUserPause = false) {
+  if (audioPlaying) return;
+  if (pausedByUser && !overrideUserPause) return;
+
+  music.muted = false;
+  music.volume = 0.9;
+  playInFlight = true;
+
   const playPromise = music.play();
   if (playPromise && typeof playPromise.then === "function") {
     playPromise
       .then(() => {
+        playInFlight = false;
+        audioPlaying = true;
         removeAutoStartListeners();
         syncMusicUI();
       })
-      .catch(syncMusicUI);
+      .catch(() => {
+        playInFlight = false;
+        audioPlaying = false;
+        syncMusicUI();
+      });
   } else {
+    playInFlight = false;
+    audioPlaying = !music.paused;
     syncMusicUI();
   }
 }
@@ -388,27 +412,32 @@ function handleFirstInteraction(event) {
     removeAutoStartListeners();
     return;
   }
-  tryStartMusic();
+  tryStartMusic(false);
 }
 
-function removeAutoStartListeners() {
-  document.removeEventListener("pointerdown", handleFirstInteraction, true);
-  document.removeEventListener("keydown", handleFirstInteraction, true);
-}
-
-document.addEventListener("pointerdown", handleFirstInteraction, true);
+document.addEventListener("click", handleFirstInteraction, true);
+document.addEventListener("touchend", handleFirstInteraction, true);
 document.addEventListener("keydown", handleFirstInteraction, true);
 
+music.addEventListener("playing", () => {
+  audioPlaying = true;
+  removeAutoStartListeners();
+  syncMusicUI();
+});
 music.addEventListener("play", syncMusicUI);
-music.addEventListener("pause", syncMusicUI);
+music.addEventListener("pause", () => {
+  audioPlaying = false;
+  syncMusicUI();
+});
 
 musicToggle.addEventListener("click", () => {
   removeAutoStartListeners();
-  if (music.paused) {
+  if (!audioPlaying && music.paused) {
     pausedByUser = false;
     tryStartMusic(true);
   } else {
     pausedByUser = true;
+    audioPlaying = false;
     music.pause();
     syncMusicUI();
   }
@@ -436,7 +465,7 @@ function spawnHeartBurst(originX, originY, count = 16) {
 
 // Step 1: Open Envelope
 openEnvelopeBtn.addEventListener("click", () => {
-  tryStartMusic();
+  tryStartMusic(false);
   showScreen("screen-ask");
 });
 
