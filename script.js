@@ -356,6 +356,8 @@ function showScreen(screenId) {
 }
 
 // Music Control
+let pausedByUser = false;
+
 function syncMusicUI() {
   const isPlaying = !music.paused;
   musicToggle.classList.toggle("playing", isPlaying);
@@ -363,20 +365,50 @@ function syncMusicUI() {
   musicLabel.textContent = isPlaying ? "Tumi Mur Mathu Mur" : "Song: Off";
 }
 
-function tryStartMusic() {
+function tryStartMusic(force = false) {
   if (!music.paused) return;
+  if (pausedByUser && !force) return;
   music.volume = 0.6;
-  music.play().then(syncMusicUI).catch(syncMusicUI);
+  const playPromise = music.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise
+      .then(() => {
+        removeAutoStartListeners();
+        syncMusicUI();
+      })
+      .catch(syncMusicUI);
+  } else {
+    syncMusicUI();
+  }
 }
+
+function handleFirstInteraction(event) {
+  const target = event && event.target;
+  if (target && typeof target.closest === "function" && target.closest("#music-toggle")) {
+    removeAutoStartListeners();
+    return;
+  }
+  tryStartMusic();
+}
+
+function removeAutoStartListeners() {
+  document.removeEventListener("pointerdown", handleFirstInteraction, true);
+  document.removeEventListener("keydown", handleFirstInteraction, true);
+}
+
+document.addEventListener("pointerdown", handleFirstInteraction, true);
+document.addEventListener("keydown", handleFirstInteraction, true);
 
 music.addEventListener("play", syncMusicUI);
 music.addEventListener("pause", syncMusicUI);
 
 musicToggle.addEventListener("click", () => {
+  removeAutoStartListeners();
   if (music.paused) {
-    music.volume = 0.6;
-    music.play().then(syncMusicUI).catch(syncMusicUI);
+    pausedByUser = false;
+    tryStartMusic(true);
   } else {
+    pausedByUser = true;
     music.pause();
     syncMusicUI();
   }
@@ -1074,3 +1106,4 @@ buildQuickTimes();
 renderStayChips();
 renderNyeChips();
 syncMusicUI();
+tryStartMusic();
