@@ -1,4 +1,4 @@
-const CACHE_NAME = "ziro-new-year-v5";
+const CACHE_NAME = "ziro-new-year-v6";
 
 const FILES_TO_CACHE = [
   "./",

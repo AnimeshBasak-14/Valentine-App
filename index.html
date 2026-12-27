@@ -26,7 +26,10 @@
   <!-- Floating pixel hearts layer -->
   <div id="hearts-fx" aria-hidden="true"></div>
 
-  <!-- Background Music powered by official YouTube embed (loaded via YouTube IFrame API) -->
+  <!-- Background Music (Zubeen Garg - Tumi Mur Mathu Mur) -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="tumi-mur-mathu-mur.mp3" type="audio/mpeg" />
+  </audio>
 
   <!-- App Shell -->
   <main class="app-shell">
@@ -332,20 +335,8 @@
       </div>
     </section>
 
-    <!-- Compact Retro Music Drawer (Zubeen Garg / Moi Tumar) -->
-    <aside id="music-drawer" class="music-drawer is-standby" aria-label="Background Song Player">
-      <div class="music-drawer-head">
-        <span class="music-drawer-title" id="music-track-title">♪ Tumi Mor Moiu Tumar · Zubeen Garg</span>
-        <button type="button" id="music-close-btn" class="music-close-btn" aria-label="Pause and hide player">×</button>
-      </div>
-      <div class="music-tracks" id="music-tracks" role="group" aria-label="Choose song"></div>
-      <div class="yt-frame-wrap">
-        <div id="yt-player"></div>
-      </div>
-    </aside>
   </main>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="script.js"></script>
 </body>
 

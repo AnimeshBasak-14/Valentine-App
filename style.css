@@ -145,109 +145,6 @@ a.action-btn {
   50% { transform: translateY(-2px); }
 }
 
-/* Compact Retro Music Drawer */
-.music-drawer {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 45;
-  width: 244px;
-  background: var(--px-cream);
-  border: 3px solid var(--px-red);
-  box-shadow:
-    0 5px 0 var(--px-red-dark),
-    0 12px 26px var(--px-shadow);
-  border-radius: 10px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.music-drawer.is-standby {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  z-index: -1;
-}
-
-.music-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.music-drawer-title {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--px-red-dark);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.music-close-btn {
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  flex-shrink: 0;
-  background: #ffe6ee;
-  color: var(--px-red-dark);
-  border: 2px solid var(--px-red);
-  border-radius: 5px;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.music-tracks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.music-track-chip {
-  flex: 1 1 auto;
-  padding: 4px 6px;
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--px-ink);
-  background: #fff5f8;
-  border: 1.5px solid #e49aa5;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.music-track-chip.active {
-  background: var(--px-accent);
-  color: #ffffff;
-  border-color: var(--px-red-dark);
-}
-
-.yt-frame-wrap {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 124px;
-  border-radius: 7px;
-  overflow: hidden;
-  border: 2px solid #e49aa5;
-  background: #2b0d15;
-}
-
-.yt-frame-wrap iframe,
-.yt-frame-wrap > div {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
 /* App Shell & Screen Switching */
 .app-shell {
   width: 100%;
@@ -1401,12 +1298,6 @@ a.action-btn {
 
   .pixel-window {
     max-height: calc(100dvh - 70px);
-  }
-
-  .music-drawer:not(.is-standby) {
-    position: static;
-    width: min(268px, 100%);
-    margin-top: 12px;
   }
 }
 

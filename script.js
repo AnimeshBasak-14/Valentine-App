@@ -277,38 +277,10 @@ const nickname = customTo ? "" : DEFAULT_NICKNAME;
 const fromName = (params.get("from") || "").trim();
 const waNumber = (params.get("wa") || DEFAULT_WA_NUMBER).replace(/\D/g, "");
 
-const SONGS = [
-  {
-    id: "zubeen-moiu-tumar",
-    videoId: "praIr5Dlc9c",
-    title: "Tumi Mor Moiu Tumar",
-    artist: "Zubeen Garg",
-    chipLabel: "Zubeen · Tumi Mor Moiu Tumar",
-  },
-  {
-    id: "tanmoy-moi-tumar",
-    videoId: "Nt8sZLso98I",
-    title: "Moi Tumar",
-    artist: "Tanmoy Saikia",
-    chipLabel: "Tanmoy · Moi Tumar",
-  },
-];
-
-const musicState = {
-  currentTrack: SONGS[0],
-  wantPlay: false,
-  isPlaying: false,
-  ytReady: false,
-  player: null,
-};
-
 // DOM
+const music = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 const musicLabel = document.getElementById("music-label");
-const musicDrawer = document.getElementById("music-drawer");
-const musicTrackTitle = document.getElementById("music-track-title");
-const musicCloseBtn = document.getElementById("music-close-btn");
-const musicTracksEl = document.getElementById("music-tracks");
 
 const openEnvelopeBtn = document.getElementById("open-envelope-btn");
 const askArena = document.getElementById("ask-arena");
@@ -383,159 +355,32 @@ function showScreen(screenId) {
   }
 }
 
-// Music Control (Official YouTube IFrame API: Zubeen Garg / Moi Tumar)
-function renderMusicTracks() {
-  if (!musicTracksEl) return;
-  musicTracksEl.innerHTML = "";
-  SONGS.forEach((song) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `music-track-chip${musicState.currentTrack.id === song.id ? " active" : ""}`;
-    btn.textContent = song.chipLabel;
-    btn.addEventListener("click", () => switchTrack(song));
-    musicTracksEl.appendChild(btn);
-  });
-}
-
+// Music Control
 function syncMusicUI() {
-  const active = musicState.isPlaying || musicState.wantPlay;
-  musicToggle.classList.toggle("playing", musicState.isPlaying);
-  musicToggle.setAttribute("aria-pressed", String(active));
-
-  if (musicState.isPlaying) {
-    musicLabel.textContent = `♪ ${musicState.currentTrack.title}`;
-  } else if (musicState.wantPlay) {
-    musicLabel.textContent = "♪ Song: Ready";
-  } else {
-    musicLabel.textContent = "Song: Off";
-  }
-
-  if (musicTrackTitle) {
-    musicTrackTitle.textContent = `♪ ${musicState.currentTrack.title} · ${musicState.currentTrack.artist}`;
-  }
-  if (musicDrawer) {
-    musicDrawer.classList.toggle("is-standby", !active);
-  }
-}
-
-function startMusic() {
-  musicState.wantPlay = true;
-  if (musicState.ytReady && musicState.player) {
-    try {
-      musicState.player.unMute();
-      musicState.player.setVolume(70);
-      musicState.player.playVideo();
-    } catch {
-      // Fallback: drawer remains visible so user can tap play directly
-    }
-  }
-  syncMusicUI();
-}
-
-function pauseMusic() {
-  musicState.wantPlay = false;
-  musicState.isPlaying = false;
-  if (musicState.ytReady && musicState.player) {
-    try {
-      musicState.player.pauseVideo();
-    } catch {
-      // Ignore if player not initialized
-    }
-  }
-  syncMusicUI();
+  const isPlaying = !music.paused;
+  musicToggle.classList.toggle("playing", isPlaying);
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicLabel.textContent = isPlaying ? "Tumi Mur Mathu Mur" : "Song: Off";
 }
 
 function tryStartMusic() {
-  if (musicState.isPlaying || musicState.wantPlay) return;
-  startMusic();
+  if (!music.paused) return;
+  music.volume = 0.6;
+  music.play().then(syncMusicUI).catch(syncMusicUI);
 }
 
-function switchTrack(song) {
-  musicState.currentTrack = song;
-  musicState.wantPlay = true;
-  renderMusicTracks();
-  if (musicState.ytReady && musicState.player) {
-    try {
-      musicState.player.loadVideoById({ videoId: song.videoId });
-      musicState.player.unMute();
-      musicState.player.setVolume(70);
-    } catch {
-      // Ignore
-    }
-  }
-  syncMusicUI();
-}
-
-function initYouTubePlayer() {
-  if (musicState.player || !window.YT || !window.YT.Player) return;
-  musicState.player = new window.YT.Player("yt-player", {
-    width: "220",
-    height: "124",
-    videoId: musicState.currentTrack.videoId,
-    playerVars: {
-      autoplay: 0,
-      controls: 1,
-      playsinline: 1,
-      rel: 0,
-      modestbranding: 1,
-      loop: 1,
-      playlist: musicState.currentTrack.videoId,
-    },
-    events: {
-      onReady: (event) => {
-        musicState.ytReady = true;
-        try {
-          event.target.setVolume(70);
-          if (musicState.wantPlay) {
-            event.target.unMute();
-            event.target.playVideo();
-          }
-        } catch {
-          // Ignore mobile autoplay restriction; drawer stays accessible
-        }
-        syncMusicUI();
-      },
-      onStateChange: (event) => {
-        const YTState = window.YT && window.YT.PlayerState;
-        if (!YTState) return;
-        if (event.data === YTState.PLAYING) {
-          musicState.isPlaying = true;
-          musicState.wantPlay = true;
-          syncMusicUI();
-        } else if (event.data === YTState.PAUSED) {
-          musicState.isPlaying = false;
-          syncMusicUI();
-        } else if (event.data === YTState.ENDED) {
-          try {
-            event.target.playVideo();
-          } catch {
-            // Ignore
-          }
-        }
-      },
-      onError: () => {
-        musicState.isPlaying = false;
-        if (musicTrackTitle) {
-          musicTrackTitle.textContent = "♪ Tap switch song or play on YouTube";
-        }
-      },
-    },
-  });
-}
-
-window.onYouTubeIframeAPIReady = initYouTubePlayer;
+music.addEventListener("play", syncMusicUI);
+music.addEventListener("pause", syncMusicUI);
 
 musicToggle.addEventListener("click", () => {
-  if (musicState.isPlaying || musicState.wantPlay) {
-    pauseMusic();
+  if (music.paused) {
+    music.volume = 0.6;
+    music.play().then(syncMusicUI).catch(syncMusicUI);
   } else {
-    startMusic();
+    music.pause();
+    syncMusicUI();
   }
 });
-
-if (musicCloseBtn) {
-  musicCloseBtn.addEventListener("click", pauseMusic);
-}
 
 // Floating pixel hearts FX
 function spawnHeartBurst(originX, originY, count = 16) {
@@ -1228,8 +1073,4 @@ renderAllPlanner();
 buildQuickTimes();
 renderStayChips();
 renderNyeChips();
-renderMusicTracks();
 syncMusicUI();
-if (window.YT && window.YT.Player) {
-  initYouTubePlayer();
-}
