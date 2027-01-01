@@ -1,4 +1,4 @@
-const CACHE_NAME = "ziro-new-year-v8";
+const CACHE_NAME = "im-sorry-rosgulla-v9";
 
 const FILES_TO_CACHE = [
   "./",
@@ -13,6 +13,7 @@ const FILES_TO_CACHE = [
   "./no.png",
   "./cat_heart.gif",
   "./cat_dance.gif",
+  "./tumi-mur-mathu-mur.m4a",
   "./icon-192.png",
   "./icon-512.png"
 ];

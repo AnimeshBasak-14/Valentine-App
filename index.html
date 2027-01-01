@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>For Ipshita (Rosgulla) · Ziro New Year 💌</title>
+  <title>For Ipshita (Rosgulla) · I'm Sorry 💌</title>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#ff6f91" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="For Rosgulla 💌" />
+  <meta name="apple-mobile-web-app-title" content="I'm Sorry 💌" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
 
   <!-- App Shell -->
   <main class="app-shell">
-    <!-- Top Utility Row (never overlaps pixel windows on mobile) -->
+    <!-- Top Utility Row -->
     <div class="top-utility-bar">
       <button id="music-toggle" class="music-pill" type="button" aria-pressed="false" title="Toggle background music">
         <span class="music-icon" aria-hidden="true">♪</span>
@@ -40,19 +40,19 @@
     </div>
 
     <!-- 1. Envelope Screen -->
-    <section id="screen-envelope" class="screen active" aria-label="Envelope Invitation">
+    <section id="screen-envelope" class="screen active" aria-label="Apology Envelope">
       <button id="open-envelope-btn" class="envelope-trigger" type="button">
         <img src="envelope.png" alt="Pixel heart envelope" id="envelope-img" />
         <span class="envelope-title">♡ For Ipshita (My Rosgulla) ♡</span>
-        <span class="envelope-hint">Tap to open &amp; play song 💌</span>
+        <span class="envelope-hint">Tap to open my sorry note 💌</span>
       </button>
     </section>
 
-    <!-- 2. Ask Out Screen (Pixel Window) -->
-    <section id="screen-ask" class="screen" aria-label="New Year Trip Question">
+    <!-- 2. I'm Sorry Screen (Won't let her go on No!) -->
+    <section id="screen-ask" class="screen" aria-label="I'm Sorry Question">
       <div class="pixel-window ask-window">
         <header class="pixel-titlebar">
-          <span class="pixel-title-text">NEW_YEAR.EXE</span>
+          <span class="pixel-title-text">IM_SORRY.EXE</span>
           <div class="pixel-win-controls" aria-hidden="true">
             <span>_</span>
             <span>□</span>
@@ -68,14 +68,14 @@
         </div>
 
         <div class="pixel-body ask-body" id="ask-arena">
-          <p class="eyebrow-tag" id="ask-eyebrow">Hey Ipshita (my Rosgulla) · Ziro Valley 🏔️</p>
-          <h1 class="ask-heading" id="ask-title">Will you come on 30/12/26 till 1st Jan to celebrate New Year?</h1>
-          <p class="ask-sub" id="ask-subtitle">Just you, me &amp; a cozy New Year getaway in Ziro Valley ✨</p>
+          <p class="eyebrow-tag" id="ask-eyebrow">Hey Ipshita (my Rosgulla) 🥺</p>
+          <h1 class="ask-heading" id="ask-title">I’m really sorry... will you accept my apology?</h1>
+          <p class="ask-sub" id="ask-subtitle">Please don’t stay mad at me — I’m not letting you go upset 💖</p>
 
           <img src="cat_heart.gif" alt="Cute pixel cat holding a heart" class="cat-hero" id="ask-cat" />
 
           <div class="buttons-row" id="buttons-row">
-            <button type="button" class="img-btn yes-btn" id="yes-btn" aria-label="Yes">
+            <button type="button" class="img-btn yes-btn" id="yes-btn" aria-label="Yes, I accept">
               <img src="yes.png" alt="Yes" />
             </button>
             <div class="no-slot" id="no-slot">
@@ -90,11 +90,11 @@
       </div>
     </section>
 
-    <!-- 3. Planner Screen (Ziro 3-Day New Year Travel Itinerary) -->
-    <section id="screen-planner" class="screen" aria-label="Plan Our Ziro Trip">
-      <div class="pixel-window planner-window">
+    <!-- 3. Forgiven Screen -->
+    <section id="screen-forgiven" class="screen" aria-label="Apology Accepted">
+      <div class="pixel-window forgiven-window">
         <header class="pixel-titlebar">
-          <span class="pixel-title-text">ZIRO_TRIP.EXE</span>
+          <span class="pixel-title-text">FORGIVEN.PASS</span>
           <div class="pixel-win-controls" aria-hidden="true">
             <span>_</span>
             <span>□</span>
@@ -109,230 +109,54 @@
           <span class="px-heart">♥</span>
         </div>
 
-        <div class="pixel-body planner-body" id="planner-scroll">
-          <div class="yay-banner">
-            <img src="cat_dance.gif" alt="Happy dancing pixel cat" class="cat-mini" />
-            <div class="yay-copy">
-              <h1 id="yay-heading">Yippeeee, Rosgulla! 💖</h1>
-              <p>Let’s build our 3-day Ziro New Year itinerary (30 Dec – 1 Jan)!</p>
-            </div>
-          </div>
+        <div class="pixel-body forgiven-body">
+          <img src="cat_dance.gif" alt="Happy dancing pixel cat" class="cat-forgiven" />
+          <h1 class="forgiven-title" id="forgiven-heading">Thank you, Rosgulla! 💖</h1>
+          <p class="forgiven-sub">You accepted my sorry — I promise to hold on tight &amp; do better 🥺🫂</p>
 
-          <!-- Step A: Day-by-Day Places, Restaurants & Vibes -->
-          <div class="planner-block">
-            <div class="block-head">
-              <h2>1. Pick places &amp; restaurants in Ziro</h2>
-              <span class="picked-pill" id="picked-count">Pick 1 or more</span>
+          <article class="sorry-card" id="sorry-card">
+            <div class="card-top">
+              <span class="card-badge">SORRY ACCEPTED ♥</span>
+              <span class="card-tag">ONLY YOU</span>
             </div>
 
-            <div class="itinerary-tools">
-              <span class="active-day-banner" id="active-day-banner">Adding to Day 1 · 30 Dec</span>
-              <div class="tool-actions">
-                <button type="button" id="suggest-plan-btn" class="mini-pixel-btn">✨ Suggest a Plan</button>
-                <button type="button" id="clear-plan-btn" class="mini-pixel-btn ghost hidden">Clear All</button>
-              </div>
-            </div>
+            <div class="card-divider" aria-hidden="true"></div>
 
-            <!-- Day Tabs -->
-            <div class="day-tabs" role="tablist" aria-label="Select trip day">
-              <button type="button" class="day-tab active" data-day="day1" role="tab" aria-selected="true">
-                <span class="day-tab-top">
-                  <span class="day-tab-title">Day 1 · 30 Dec</span>
-                  <span class="day-tab-count" id="count-day1">0</span>
-                </span>
-                <span class="day-tab-sub">Arrival &amp; Cozy Start</span>
-              </button>
-              <button type="button" class="day-tab" data-day="day2" role="tab" aria-selected="false">
-                <span class="day-tab-top">
-                  <span class="day-tab-title">Day 2 · 31 Dec</span>
-                  <span class="day-tab-count" id="count-day2">0</span>
-                </span>
-                <span class="day-tab-sub">Explore &amp; NYE</span>
-              </button>
-              <button type="button" class="day-tab" data-day="day3" role="tab" aria-selected="false">
-                <span class="day-tab-top">
-                  <span class="day-tab-title">Day 3 · 1 Jan</span>
-                  <span class="day-tab-count" id="count-day3">0</span>
-                </span>
-                <span class="day-tab-sub">New Year &amp; Return</span>
-              </button>
-            </div>
+            <p class="sorry-letter" id="sorry-letter">
+              I’m truly sorry for upsetting you, Ipshita. You mean way too much to me to ever let you stay hurt. Thank you for forgiving me, my Rosgulla — big tight hug pending! 🤍✨
+            </p>
 
-            <!-- Category Tabs -->
-            <div class="category-tabs" role="tablist" aria-label="Filter Ziro places and restaurants">
-              <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="tab-btn" data-filter="visit" role="tab" aria-selected="false">🏔️ Places to Visit</button>
-              <button type="button" class="tab-btn" data-filter="food" role="tab" aria-selected="false">🍽️ Restaurants &amp; Cafés</button>
-              <button type="button" class="tab-btn" data-filter="vibe" role="tab" aria-selected="false">🎆 NYE &amp; Vibes</button>
-            </div>
-
-            <div id="places-grid" class="places-grid"></div>
-
-            <!-- Custom spot input for active day -->
-            <div class="custom-spot-box">
-              <label for="custom-place" class="field-label" id="custom-place-label">✨ Add a custom place, restaurant or craving to Day 1</label>
-              <div class="custom-input-row">
-                <input
-                  type="text"
-                  id="custom-place"
-                  class="pixel-input"
-                  maxlength="80"
-                  placeholder="e.g. Highway momos, sunset walk, hot chocolate..."
-                />
-                <button type="button" id="add-custom-btn" class="add-custom-btn">+ Add</button>
-              </div>
-            </div>
-
-            <!-- Live 3-Day Itinerary Summary -->
-            <div class="itinerary-preview">
-              <div class="preview-head">
-                <span class="field-label">🗺️ Our 3-Day Ziro Outline</span>
-                <span class="preview-hint">Tap a day to add · × to remove</span>
-              </div>
-              <div id="itinerary-days" class="itinerary-days"></div>
-            </div>
-          </div>
-
-          <!-- Step B: Departure, Stay & NYE Preferences -->
-          <div class="planner-block">
-            <div class="block-head">
-              <h2>2. Trip details &amp; NYE vibe</h2>
-            </div>
-
-            <div class="locked-dates-banner">
-              <span>📅 Trip Dates: <strong>30 Dec 2026 – 1 Jan 2027</strong> (2 Nights · 3 Days)</span>
-            </div>
-
-            <div class="datetime-group">
-              <label class="field-label" for="time-input">🚗 What time should we leave on 30 Dec?</label>
-              <div class="chip-row" id="quick-times"></div>
-              <input type="time" id="time-input" class="pixel-input time-picker" />
-            </div>
-
-            <div class="datetime-group">
-              <span class="field-label">🏡 Preferred stay vibe in Ziro</span>
-              <div class="chip-row" id="stay-chips"></div>
-            </div>
-
-            <div class="datetime-group">
-              <span class="field-label">🥂 31 Dec midnight countdown vibe</span>
-              <div class="chip-row" id="nye-chips"></div>
-            </div>
-
-            <div class="datetime-group">
-              <label class="field-label" for="note-input">💌 Any craving, playlist or packing note? (optional)</label>
-              <input
-                type="text"
-                id="note-input"
-                class="pixel-input"
-                maxlength="140"
-                placeholder="e.g. Window seat, kiwi wine, warm mufflers, hot momos on the way..."
-              />
-            </div>
-
-            <p class="ziro-tip">❄️ Note: Ziro gets chilly in late Dec (~3–14°C) and most town kitchens wrap up by 8 PM — pack warm layers &amp; plan cozy early dinners!</p>
-          </div>
-
-          <p class="form-error" id="form-error" role="alert"></p>
-
-          <button type="button" id="confirm-plan-btn" class="primary-pixel-btn">
-            Lock In Our Ziro Trip 💌
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Confirmed Travel Itinerary Pass Screen -->
-    <section id="screen-ticket" class="screen" aria-label="Confirmed Ziro Itinerary Pass">
-      <div class="pixel-window ticket-window">
-        <header class="pixel-titlebar">
-          <span class="pixel-title-text">ZIRO_TRIP.PASS</span>
-          <div class="pixel-win-controls" aria-hidden="true">
-            <span>_</span>
-            <span>□</span>
-            <span>×</span>
-          </div>
-        </header>
-        <div class="pixel-heartstrip" aria-hidden="true">
-          <span class="px-heart">♥</span>
-          <span class="px-dot">▪</span>
-          <span class="px-heart">♥</span>
-          <span class="px-dot">▪</span>
-          <span class="px-heart">♥</span>
-        </div>
-
-        <div class="pixel-body ticket-body">
-          <img src="cat_dance.gif" alt="Happy dancing pixel cat" class="cat-ticket" />
-          <h1 class="ticket-title" id="ticket-heading">Ziro with Rosgulla! 💖</h1>
-          <p class="ticket-sub">Send this pass on WhatsApp or save it so we lock in our trip!</p>
-
-          <article class="date-ticket" id="date-ticket-card">
-            <div class="ticket-top">
-              <span class="ticket-badge">ADMIT TWO ♥</span>
-              <span class="ticket-city">ZIRO VALLEY</span>
-            </div>
-
-            <div class="ticket-divider" aria-hidden="true"></div>
-
-            <dl class="ticket-rows">
-              <div class="ticket-row">
-                <dt>TRIP DATES</dt>
-                <dd id="ticket-dates">30 Dec 2026 – 1 Jan 2027</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>LEAVE (30 DEC)</dt>
-                <dd id="ticket-departure">—</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>STAY VIBE</dt>
-                <dd id="ticket-stay">—</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>DAY 1 · 30 DEC</dt>
-                <dd id="ticket-day1">—</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>DAY 2 · 31 DEC</dt>
-                <dd id="ticket-day2">—</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>DAY 3 · 1 JAN</dt>
-                <dd id="ticket-day3">—</dd>
-              </div>
-              <div class="ticket-row">
-                <dt>NYE NIGHT</dt>
-                <dd id="ticket-nye">—</dd>
-              </div>
-              <div class="ticket-row hidden" id="ticket-note-row">
-                <dt>NOTE</dt>
-                <dd id="ticket-note">—</dd>
-              </div>
-            </dl>
-
-            <div class="ticket-footer">
-              <span>STATUS: CONFIRMED ✓</span>
-              <span id="ticket-guests">IPSHITA (ROSGULLA) &amp; ME</span>
+            <div class="card-footer">
+              <span>STATUS: FORGIVEN ✓</span>
+              <span id="card-guests">IPSHITA (ROSGULLA) &amp; ME</span>
             </div>
           </article>
 
-          <div class="ticket-actions">
+          <div class="forgiven-note-box">
+            <label class="field-label" for="reply-note-input">💌 Want to add a note or demand for me? (optional)</label>
+            <input
+              type="text"
+              id="reply-note-input"
+              class="pixel-input"
+              maxlength="140"
+              placeholder="e.g. Call me right now, owe me extra hugs..."
+            />
+          </div>
+
+          <div class="forgiven-actions">
             <a id="whatsapp-btn" class="action-btn whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
-              💬 Send on WhatsApp
+              💬 Tell Me "I Forgive You 💖"
             </a>
             <button type="button" id="copy-btn" class="action-btn copy-btn">
-              📋 Copy Itinerary
+              📋 Copy Reply
             </button>
-            <button type="button" id="save-ticket-btn" class="action-btn save-btn">
-              🎟️ Save Pass PNG
-            </button>
-            <button type="button" id="edit-plan-btn" class="action-btn edit-btn">
-              ✏️ Change Plan
+            <button type="button" id="replay-btn" class="action-btn replay-btn">
+              🔁 Read Again
             </button>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <script src="script.js"></script>

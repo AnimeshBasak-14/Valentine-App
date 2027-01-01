@@ -148,7 +148,7 @@ a.action-btn {
 /* App Shell & Screen Switching */
 .app-shell {
   width: 100%;
-  max-width: 720px;
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -234,7 +234,7 @@ a.action-btn {
   border: 2px dashed var(--px-red);
 }
 
-/* Pixel Window Frame (inspired directly by window.png) */
+/* Pixel Window Frame */
 .pixel-window {
   width: 100%;
   background: var(--px-cream);
@@ -249,15 +249,8 @@ a.action-btn {
   max-height: calc(100dvh - 34px);
 }
 
-.ask-window {
-  max-width: 580px;
-}
-
-.planner-window {
-  max-width: 700px;
-}
-
-.ticket-window {
+.ask-window,
+.forgiven-window {
   max-width: 580px;
 }
 
@@ -318,7 +311,6 @@ a.action-btn {
   opacity: 0.85;
 }
 
-/* Checkered gingham inner canvas matching window.png */
 .pixel-body {
   background-color: var(--px-pink-cell-a);
   background-image:
@@ -349,7 +341,7 @@ a.action-btn {
   border-radius: 4px;
 }
 
-/* 2. Ask Out Screen */
+/* 2. Ask / Apology Screen */
 .ask-body {
   position: relative;
   display: flex;
@@ -481,561 +473,109 @@ a.action-btn {
   opacity: 1;
 }
 
-/* 3. Planner Screen */
-.planner-body {
+/* 3. Forgiven Screen */
+.forgiven-body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.yay-banner {
-  display: flex;
   align-items: center;
-  gap: 14px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 3px solid var(--px-red);
-  border-radius: 10px;
-  padding: 12px 16px;
-  box-shadow: 0 4px 0 rgba(207, 92, 88, 0.25);
-}
-
-.cat-mini {
-  width: 68px;
-  height: auto;
-  image-rendering: pixelated;
-  flex-shrink: 0;
-}
-
-.yay-copy h1 {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: clamp(1.35rem, 4vw, 1.8rem);
-  margin: 0 0 2px;
-}
-
-.yay-copy p {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--px-muted);
-}
-
-.planner-block {
-  background: rgba(255, 255, 255, 0.92);
-  border: 3px solid var(--px-red);
-  border-radius: 10px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
+  text-align: center;
   gap: 12px;
 }
 
-.block-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+.cat-forgiven {
+  width: 96px;
+  height: auto;
+  image-rendering: pixelated;
 }
 
-.block-head h2 {
+.forgiven-title {
   font-family: "Pixelify Sans", sans-serif;
-  font-size: 1.25rem;
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
   margin: 0;
 }
 
-.picked-pill {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.88rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #ffe3ec;
-  color: var(--px-red-dark);
-  border: 2px solid var(--px-red);
-}
-
-.picked-pill.has-picks {
-  background: var(--px-green);
-  color: #ffffff;
-  border-color: #2f7d47;
-}
-
-/* Category Tabs */
-.category-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  min-height: 40px;
-  padding: 7px 14px;
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  background: #fff3f6;
-  color: var(--px-ink);
-  border: 2px solid #e49aa5;
-  border-radius: 999px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.15s ease;
-}
-
-@media (hover: hover) {
-  .tab-btn:hover {
-    border-color: var(--px-red);
-    transform: translateY(-1px);
-  }
-}
-
-.tab-btn:active {
-  transform: scale(0.97);
-}
-
-.tab-btn.active {
-  background: var(--px-accent);
-  color: #ffffff;
-  border-color: var(--px-red-dark);
-  box-shadow: 0 2px 0 var(--px-red-dark);
-}
-
-/* Places & Movies Grid */
-.places-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.place-card {
-  position: relative;
-  text-align: left;
-  background: #fff9fb;
-  border: 2.5px solid #e7a5b0;
-  border-radius: 10px;
-  padding: 11px 12px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--px-ink);
-  font-family: inherit;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-@media (hover: hover) {
-  .place-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--px-red);
-    background: #fff0f4;
-  }
-}
-
-.place-card:active {
-  transform: scale(0.98);
-}
-
-.place-card.selected {
-  background: #ffe8ef;
-  border-color: var(--px-accent);
-  box-shadow: 0 3px 0 var(--px-red-dark);
-}
-
-.place-card.picked-other {
-  border-style: dashed;
-  border-color: #d98290;
-  background: #fff4f7;
-}
-
-.place-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.place-emoji {
-  font-size: 1.3rem;
-  line-height: 1;
-}
-
-.place-tag {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.74rem;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #ffe0ea;
-  color: var(--px-red-dark);
-  border: 1.5px solid rgba(207, 92, 88, 0.45);
-  white-space: nowrap;
-}
-
-.place-card.selected .place-tag {
-  background: var(--px-green);
-  color: #ffffff;
-  border-color: #2f7d47;
-}
-
-.place-card.picked-other .place-tag {
-  background: #fff0f4;
-  color: var(--px-red-dark);
-  border-color: var(--px-red);
-}
-
-.place-name {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-.place-area {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--px-red-dark);
-}
-
-.place-desc {
-  font-size: 0.82rem;
-  line-height: 1.3;
-  color: var(--px-muted);
-}
-
-/* Ziro 3-Day Itinerary Tools, Day Tabs & Preview */
-.itinerary-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.active-day-banner {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--px-red-dark);
-  background: #fff0f5;
-  border: 1.5px solid rgba(207, 92, 88, 0.4);
-  border-radius: 8px;
-  padding: 4px 10px;
-}
-
-.tool-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.mini-pixel-btn {
-  min-height: 34px;
-  padding: 5px 11px;
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--px-ink);
-  background: #ffe8ef;
-  border: 2px solid var(--px-red);
-  box-shadow: 0 2px 0 var(--px-red-dark);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.mini-pixel-btn.ghost {
-  background: #ffffff;
-  color: var(--px-muted);
-  border-color: #dfa1ab;
-  box-shadow: none;
-}
-
-@media (hover: hover) {
-  .mini-pixel-btn:hover {
-    transform: translateY(-1px);
-    background: #ffdbe6;
-  }
-  .mini-pixel-btn.ghost:hover {
-    background: #fff6f8;
-  }
-}
-
-.day-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.day-tab {
-  text-align: left;
-  padding: 9px 10px;
-  background: #fff6f8;
-  color: var(--px-ink);
-  border: 2.5px solid #e4a1ac;
-  border-radius: 10px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-family: inherit;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-@media (hover: hover) {
-  .day-tab:hover {
-    border-color: var(--px-red);
-    transform: translateY(-1px);
-  }
-}
-
-.day-tab.active {
-  background: var(--px-accent);
-  color: #ffffff;
-  border-color: var(--px-red-dark);
-  box-shadow: 0 3px 0 var(--px-red-dark);
-}
-
-.day-tab-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.day-tab-title {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.94rem;
-  font-weight: 700;
-}
-
-.day-tab-count {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffe0ea;
-  color: var(--px-red-dark);
-}
-
-.day-tab.active .day-tab-count {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-}
-
-.day-tab-sub {
-  font-size: 0.74rem;
-  font-weight: 700;
-  opacity: 0.85;
-}
-
-.custom-input-row {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.add-custom-btn {
-  min-height: 44px;
-  padding: 0 16px;
-  font-family: "Pixelify Sans", sans-serif;
+.forgiven-sub {
+  margin: 0;
   font-size: 0.98rem;
   font-weight: 700;
-  color: #ffffff;
-  background: var(--px-accent);
-  border: 2.5px solid var(--px-red-dark);
-  box-shadow: 0 3px 0 var(--px-red-dark);
-  border-radius: 8px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.add-custom-btn:active {
-  transform: scale(0.97);
-}
-
-.itinerary-preview {
-  background: #fff5f8;
-  border: 2px dashed var(--px-red);
-  border-radius: 10px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.preview-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.preview-hint {
-  font-size: 0.76rem;
-  font-weight: 700;
   color: var(--px-muted);
 }
 
-.itinerary-days {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.itinerary-day-row {
-  background: #ffffff;
-  border: 2px solid #ecc0c8;
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.itinerary-day-row.active {
-  border-color: var(--px-accent);
-  background: #fffbfd;
-}
-
-.itinerary-day-head {
+.sorry-card {
   width: 100%;
-  background: none;
-  border: none;
-  padding: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-family: "Pixelify Sans", sans-serif;
-  color: var(--px-ink);
+  background: #fffdfb;
+  border: 3.5px solid var(--px-red);
+  box-shadow: 0 6px 0 var(--px-red-dark);
+  border-radius: 12px;
+  padding: 16px;
   text-align: left;
 }
 
-.itinerary-day-name {
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.itinerary-day-action {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--px-red-dark);
-}
-
-.itinerary-chips {
+.card-top {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.itinerary-empty {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--px-muted);
-}
-
-.itinerary-chip {
-  display: inline-flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  font-size: 0.8rem;
+  gap: 8px;
+}
+
+.card-badge {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--px-ink);
-  background: #ffe8ef;
-  border: 1.5px solid #e49aa5;
-  border-radius: 999px;
+  background: var(--px-accent);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
-.itinerary-remove {
-  background: none;
-  border: none;
-  padding: 0 2px;
-  font-size: 1rem;
-  line-height: 1;
-  font-weight: 800;
+.card-tag {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--px-red-dark);
-  cursor: pointer;
+  letter-spacing: 1px;
 }
 
-.locked-dates-banner {
-  background: #fff0f5;
-  border: 2px solid #e7a5b0;
-  border-radius: 8px;
-  padding: 9px 12px;
+.card-divider {
+  margin: 12px 0;
+  border-top: 3px dashed #eab0b9;
+}
+
+.sorry-letter {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--px-ink);
+}
+
+.card-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 2px solid #f5d8df;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: "Pixelify Sans", sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--px-ink);
+  color: var(--px-green);
 }
 
-.ziro-tip {
-  margin: 2px 0 0;
-  padding: 9px 11px;
-  background: #fff8ea;
-  border: 2px dashed #e2ad6b;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: #6b451c;
-}
-
-.custom-spot-box,
-.datetime-group {
+.forgiven-note-box {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
+  text-align: left;
 }
 
 .field-label {
   font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--px-ink);
-}
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.choice-chip {
-  min-height: 40px;
-  padding: 7px 12px;
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  background: #fff5f8;
-  color: var(--px-ink);
-  border: 2px solid #e4a1ac;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-@media (hover: hover) {
-  .choice-chip:hover {
-    border-color: var(--px-red);
-  }
-}
-
-.choice-chip:active {
-  transform: scale(0.97);
-}
-
-.choice-chip.active {
-  background: var(--px-accent);
-  color: #ffffff;
-  border-color: var(--px-red-dark);
-  box-shadow: 0 2px 0 var(--px-red-dark);
 }
 
 .pixel-input {
@@ -1061,156 +601,12 @@ a.action-btn {
   box-shadow: 0 0 0 3px rgba(255, 92, 138, 0.2);
 }
 
-.form-error {
-  margin: 0;
-  min-height: 20px;
-  text-align: center;
-  font-weight: 800;
-  font-size: 0.92rem;
-  color: #c62828;
-}
-
-.primary-pixel-btn {
-  width: 100%;
-  padding: 13px 20px;
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--px-accent);
-  border: 3px solid var(--px-red-dark);
-  box-shadow: 0 5px 0 var(--px-red-dark);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.primary-pixel-btn:hover {
-  background: var(--px-accent-hover);
-  transform: translateY(-2px);
-}
-
-.primary-pixel-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--px-red-dark);
-}
-
-/* 4. Confirmed Date Ticket Screen */
-.ticket-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-}
-
-.cat-ticket {
-  width: 96px;
-  height: auto;
-  image-rendering: pixelated;
-}
-
-.ticket-title {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-  margin: 0;
-}
-
-.ticket-sub {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--px-muted);
-}
-
-.date-ticket {
-  width: 100%;
-  background: #fffdfb;
-  border: 3.5px solid var(--px-red);
-  box-shadow: 0 6px 0 var(--px-red-dark);
-  border-radius: 12px;
-  padding: 16px;
-  text-align: left;
-  position: relative;
-}
-
-.ticket-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.ticket-badge {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: var(--px-accent);
-  color: #ffffff;
-  padding: 3px 10px;
-  border-radius: 6px;
-}
-
-.ticket-city {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--px-red-dark);
-  letter-spacing: 1px;
-}
-
-.ticket-divider {
-  margin: 12px 0;
-  border-top: 3px dashed #eab0b9;
-}
-
-.ticket-rows {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.ticket-row {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 10px;
-  align-items: baseline;
-}
-
-.ticket-row dt {
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--px-muted);
-}
-
-.ticket-row dd {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: var(--px-ink);
-  word-break: break-word;
-}
-
-.ticket-footer {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 2px solid #f5d8df;
-  display: flex;
-  justify-content: space-between;
-  font-family: "Pixelify Sans", sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--px-green);
-}
-
-.ticket-actions {
+.forgiven-actions {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .action-btn {
@@ -1242,6 +638,7 @@ a.action-btn {
 }
 
 .whatsapp-btn {
+  grid-column: 1 / -1;
   background: #25d366;
   color: #ffffff;
   border-color: #168c42;
@@ -1253,12 +650,7 @@ a.action-btn {
   color: #ffffff;
 }
 
-.save-btn {
-  background: #fff3f6;
-  color: var(--px-ink);
-}
-
-.edit-btn {
+.replay-btn {
   background: #ffffff;
   color: var(--px-muted);
 }
@@ -1334,39 +726,7 @@ a.action-btn {
     gap: 16px;
   }
 
-  .planner-block {
-    padding: 13px 11px;
-  }
-
-  .category-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-
-  .category-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .places-grid {
+  .forgiven-actions {
     grid-template-columns: 1fr;
-  }
-
-  .day-tabs {
-    grid-template-columns: 1fr;
-  }
-
-  .place-card {
-    padding: 12px;
-  }
-
-  .ticket-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .ticket-row {
-    grid-template-columns: 94px 1fr;
   }
 }
