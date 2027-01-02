@@ -17,12 +17,10 @@ const state = {
 
 // Optional URL customization: ?to=Name&from=YourName&wa=91XXXXXXXXXX
 const DEFAULT_WA_NUMBER = "917005770872";
-const DEFAULT_TO_NAME = "Ipshita";
-const DEFAULT_NICKNAME = "Rosgulla";
+const DEFAULT_TO_NAME = "Rosgulla";
 const params = new URLSearchParams(window.location.search);
 const customTo = (params.get("to") || "").trim();
 const toName = customTo || DEFAULT_TO_NAME;
-const nickname = customTo ? "" : DEFAULT_NICKNAME;
 const fromName = (params.get("from") || "").trim();
 const waNumber = (params.get("wa") || DEFAULT_WA_NUMBER).replace(/\D/g, "");
 
@@ -58,18 +56,12 @@ if (customTo) {
   if (sorryLetter) {
     sorryLetter.textContent = `I’m truly sorry for upsetting you, ${toName}. You mean way too much to me to ever let you stay hurt. Thank you for forgiving me — big tight hug pending! 🤍✨`;
   }
-} else {
-  askEyebrow.textContent = `Hey ${toName} (my ${nickname}) 🥺`;
 }
 
-if (customTo && fromName) {
+if (fromName) {
   cardGuests.textContent = `${toName.toUpperCase()} & ${fromName.toUpperCase()}`;
-} else if (customTo) {
-  cardGuests.textContent = `${toName.toUpperCase()} & ME`;
-} else if (fromName) {
-  cardGuests.textContent = `${nickname.toUpperCase()} & ${fromName.toUpperCase()}`;
 } else {
-  cardGuests.textContent = `${toName.toUpperCase()} (${nickname.toUpperCase()}) & ME`;
+  cardGuests.textContent = `${toName.toUpperCase()} & ME`;
 }
 
 // Screen Switching
@@ -270,8 +262,7 @@ function moveNoButton(pointerX, pointerY) {
   dodgeNote.classList.add("visible");
 
   if (state.dodges >= 3) {
-    const targetName = nickname || toName;
-    askSubtitle.textContent = `I’m not letting go of my ${targetName} until you forgive me 🥺💖`;
+    askSubtitle.textContent = `I’m not letting go of my ${toName} until you forgive me 🥺💖`;
   }
 
   // Grow Yes and shrink No gently as she tries to refuse
@@ -316,10 +307,9 @@ window.addEventListener("resize", () => {
 
 // Step 3: Forgiven Screen & Reply Actions
 function buildReplyMessage() {
-  const whoLabel = nickname ? `${toName} (${nickname})` : toName;
   const lines = [
     `Okay silly, I accept your sorry! 💖🫂`,
-    `— Your ${whoLabel} 🥺✨`,
+    `— Your ${toName} 🥺✨`,
   ];
   if (state.replyNote.trim()) {
     lines.push(`💌 Note: ${state.replyNote.trim()}`);

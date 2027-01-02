@@ -1,4 +1,4 @@
-const CACHE_NAME = "im-sorry-rosgulla-v9";
+const CACHE_NAME = "im-sorry-rosgulla-v11";
 
 const FILES_TO_CACHE = [
   "./",
